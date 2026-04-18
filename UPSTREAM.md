@@ -30,6 +30,10 @@ Create the empty repo on GitHub first (**New repository** → name e.g. `kora-en
 
 If you use [GitHub CLI](https://cli.github.com/): `gh repo create <name> --private --source=. --remote=origin --push` from this directory (after `git remote rename origin upstream` if needed).
 
+**Published fork (example):** [github.com/vaughnxmedia-alt/kora-engineering-agent](https://github.com/vaughnxmedia-alt/kora-engineering-agent)
+
+If the repo was created with `git clone --depth 1`, a push to a new remote can fail until history is complete. Run `git fetch upstream --unshallow` (or `git fetch --unshallow` from the relevant remote), then push again.
+
 ## Staying current with upstream
 
 1. Ensure **upstream** points at ByteDance:  
