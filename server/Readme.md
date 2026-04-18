@@ -1,6 +1,6 @@
 # HTTP Server
 
-This folder contains the elements for hosting the Trae agent as an HTTP server using FastAPI. It is still under construction and should **not** be used in production yet.
+This folder contains the elements for hosting the KORA Engineering Agent as an HTTP server using FastAPI. It is still under construction and should **not** be used in production yet.
 
 ## Expected Features of the HTTP Server
 
@@ -15,6 +15,6 @@ This folder contains the elements for hosting the Trae agent as an HTTP server u
 
 ## Roadmap
 
-1. To build a fully functional HTTP Trae agent, we need to gradually split the `trae_agent` into more component-based modules and add more features to make it more dynamic. A specific task is to see if the `run` function can accept an additional parameter called `model`.
+1. To build a fully functional HTTP agent, gradually split the `kora_engineering_agent` package into more component-based modules and add more features to make it more dynamic. A specific task is to see if the `run` function can accept an additional parameter called `model`.
 2. Besides the `run` function, other functions should be callable not only via CLI but also through the HTTP server to meet the second requirement.
 3. To handle concurrent requests, it is also necessary to ensure the HTTP server is stateless — at least when handling the `run` function operating in different folders.

@@ -30,9 +30,9 @@ def docker_exec(container: Container, command: str):
 
 
 def swebench_evaluate_harness_after(benchmark_harness_path, task_id):
-    src_base = f"{benchmark_harness_path}/logs/run_evaluation/{task_id}/trae-agent"
+    src_base = f"{benchmark_harness_path}/logs/run_evaluation/{task_id}/kora-engineering-agent"
     dst_base = f"results/{task_id}"
-    json_src = f"{benchmark_harness_path}/trae-agent.{task_id}.json"
+    json_src = f"{benchmark_harness_path}/kora-engineering-agent.{task_id}.json"
     json_dst = os.path.join(dst_base, "results.json")
     if not os.path.exists(src_base):
         print(f"Source directory does not exist: {src_base}")

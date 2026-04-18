@@ -1,6 +1,6 @@
 # Tools
 
-Trae Agent provides five built-in tools for software engineering tasks:
+KORA Engineering Agent provides five built-in tools for software engineering tasks:
 
 ## str_replace_based_edit_tool
 

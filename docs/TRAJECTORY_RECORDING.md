@@ -1,6 +1,6 @@
 # Trajectory Recording Functionality
 
-This document describes the trajectory recording functionality added to the Trae Agent project. The system captures detailed information about LLM interactions and agent execution steps for analysis, debugging, and auditing purposes.
+This document describes trajectory recording in **KORA Engineering Agent**. The system captures detailed information about LLM interactions and agent execution steps for analysis, debugging, and auditing purposes.
 
 ## Overview
 
@@ -12,7 +12,7 @@ The trajectory recording system captures:
 
 ## Key Components
 
-### 1. TrajectoryRecorder (`trae_agent/utils/trajectory_recorder.py`)
+### 1. TrajectoryRecorder (`kora_engineering_agent/utils/trajectory_recorder.py`)
 
 The core class that handles recording trajectory data to JSON files.
 
@@ -27,7 +27,7 @@ The core class that handles recording trajectory data to JSON files.
 
 All supported LLM clients automatically record interactions when a trajectory recorder is attached.
 
-**Anthropic Client** (`trae_agent/utils/anthropic_client.py`):
+**Anthropic Client** (`kora_engineering_agent/utils/llm_clients/anthropic_client.py`):
 
 ```python
 # Record trajectory if recorder is available
@@ -41,7 +41,7 @@ if self.trajectory_recorder:
     )
 ```
 
-**OpenAI Client** (`trae_agent/utils/openai_client.py`):
+**OpenAI Client** (`kora_engineering_agent/utils/llm_clients/openai_client.py`):
 
 ```python
 # Record trajectory if recorder is available
@@ -55,7 +55,7 @@ if self.trajectory_recorder:
     )
 ```
 
-**Google Gemini Client** (`trae_agent/utils/google_client.py`):
+**Google Gemini Client** (`kora_engineering_agent/utils/llm_clients/google_client.py`):
 
 ```python
 # Record trajectory if recorder is available
@@ -69,7 +69,7 @@ if self.trajectory_recorder:
     )
 ```
 
-**Azure Client** (`trae_agent/utils/azure_client.py`):
+**Azure Client** (`kora_engineering_agent/utils/llm_clients/azure_client.py`):
 
 ```python
 # Record trajectory if recorder is available
@@ -83,7 +83,7 @@ if self.trajectory_recorder:
     )
 ```
 
-**Doubao Client** (`trae_agent/utils/doubao_client.py`):
+**Doubao Client** (`kora_engineering_agent/utils/llm_clients/doubao_client.py`):
 
 ```python
 # Record trajectory if recorder is available
@@ -97,7 +97,7 @@ if self.trajectory_recorder:
     )
 ```
 
-**Ollama Client** (`trae_agent/utils/ollama_client.py`):
+**Ollama Client** (`kora_engineering_agent/utils/llm_clients/ollama_client.py`):
 
 ```python
 # Record trajectory if recorder is available
@@ -111,7 +111,7 @@ if self.trajectory_recorder:
     )
 ```
 
-**OpenRouter Client** (`trae_agent/utils/openrouter_client.py`):
+**OpenRouter Client** (`kora_engineering_agent/utils/llm_clients/openrouter_client.py`):
 
 ```python
 # Record trajectory if recorder is available
@@ -151,32 +151,32 @@ if self.trajectory_recorder:
 #### Basic Recording (Auto-generated filename)
 
 ```bash
-trae run "Create a hello world Python script"
+kora-eng-cli run "Create a hello world Python script"
 # Trajectory saved to: trajectories/trajectory_20250612_220546.json
 ```
 
 #### Custom Filename
 
 ```bash
-trae run "Fix the bug in main.py" --trajectory-file my_debug_session.json
+kora-eng-cli run "Fix the bug in main.py" --trajectory-file my_debug_session.json
 # Trajectory saved to: my_debug_session.json
 ```
 
 #### Interactive Mode
 
 ```bash
-trae interactive --trajectory-file session.json
+kora-eng-cli interactive --trajectory-file session.json
 ```
 
 ### Programmatic Usage
 
 ```python
-from trae_agent.agent.trae_agent import TraeAgent
-from trae_agent.utils.llm_client import LLMProvider
-from trae_agent.utils.config import ModelParameters
+from kora_engineering_agent.agent.kora_engineering_agent import KoraEngineeringAgent
+from kora_engineering_agent.utils.llm_client import LLMProvider
+from kora_engineering_agent.utils.config import ModelParameters
 
 # Create agent
-agent = TraeAgent(LLMProvider.ANTHROPIC, model_parameters, max_steps=10)
+agent = KoraEngineeringAgent(LLMProvider.ANTHROPIC, model_parameters, max_steps=10)
 
 # Set up trajectory recording
 trajectory_path = agent.setup_trajectory_recording("my_trajectory.json")

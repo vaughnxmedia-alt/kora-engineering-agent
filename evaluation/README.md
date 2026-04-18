@@ -55,13 +55,13 @@ This script:
 
 ### 2. Configure Trae Agent
 
-Ensure your `trae_config.yaml` file is properly configured with valid API keys:
+Ensure your `kora_eng_config.yaml` file is properly configured with valid API keys:
 
 ```
 agents:
   trae_agent:
     enable_lakeview: false
-    model: trae_agent_model  # the model configuration name for Trae Agent
+    model: kora_engineering_agent_model  # the model configuration name for Trae Agent
     max_steps: 200  # max number of agent steps
     tools:  # tools used with Trae Agent
       - bash
@@ -78,7 +78,7 @@ model_providers:  # model providers configuration
     provider: openai
 
 models:
-  trae_agent_model:
+  kora_engineering_agent_model:
     model_provider: anthropic
     model: claude-sonnet-4-20250514
     max_tokens: 4096
@@ -113,13 +113,13 @@ The evaluation script `run_evaluation.py` provides several modes of operation:
 
 ```bash
 # Run evaluation on all instances of SWE-bench_Verified
-python run_evaluation.py --dataset SWE-bench_Verified --working-dir ./trae-workspace
+python run_evaluation.py --dataset SWE-bench_Verified --working-dir ./kora-eng-workspace
 
 # Run evaluation on specific instances
 python run_evaluation.py --instance_ids django__django-12345 scikit-learn__scikit-learn-67890
 
 # Run with custom configuration
-python run_evaluation.py --config-file trae_config.yaml --run-id experiment-1
+python run_evaluation.py --config-file kora_eng_config.yaml --run-id experiment-1
 ```
 
 ### Available Benchmarks and Datasets
@@ -163,7 +163,7 @@ python swebench.py --mode e2e --benchmark-harness-path ./SWE-bench
 python run_evaluation.py \
   --benchmark SWE-bench \
   --dataset SWE-bench_Verified \
-  --config-file ./trae_config.yaml \
+  --config-file ./kora_eng_config.yaml \
   --run-id experiment-1 \
   --benchmark-harness-path ./SWE-bench \
   --docker-env-config ./docker_env_config.json \
@@ -195,7 +195,7 @@ The script first checks for required Docker images:
 ### 2. Trae Agent Preparation
 
 The script builds Trae Agent in a Docker container:
-- Creates artifacts (`trae-agent.tar`, `uv.tar`, `uv_shared.tar`)
+- Creates artifacts (`kora-engineering-agent.tar`, `uv.tar`, `uv_shared.tar`)
 - These artifacts are reused across all instances for efficiency
 
 ### 3. Instance Execution
@@ -228,9 +228,9 @@ results/{benchmark}_{dataset}_{run_id}/
 │   ├── {instance_id}.patch       # Generated patch
 │   ├── {instance_id}.json        # Trajectory file
 │   └── ...
-trae-workspace/
-├── trae_config.yaml              # Trae Agent configuration file
-├── trae-agent.tar                # Trae Agent build artifacts
+kora-eng-workspace/
+├── kora_eng_config.yaml              # Trae Agent configuration file
+├── kora-engineering-agent.tar                # Trae Agent build artifacts
 ├── uv.tar                        # UV binary
 └── uv_shared.tar                 # UV shared files
 ```

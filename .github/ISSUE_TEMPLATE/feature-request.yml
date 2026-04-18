@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to fill out this feature request form! Before submitting a feature request, please make sure you have searched https://github.com/bytedance/trae-agent/issues to see if there are any existing issues that cover the same idea.
+        Thanks for taking the time to fill out this feature request! Search **this repository’s Issues** for duplicates. You may also review [upstream issues](https://github.com/bytedance/trae-agent/issues) if the idea applies to the original project.
 
   - type: textarea
     id: description

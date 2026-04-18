@@ -30,11 +30,11 @@ class BenchmarkEvaluation:
         self,
         benchmark: str,
         working_dir: str,
-        trae_config_file_name: str,
+        kora_eng_config_file_name: str,
         dataset: str = "SWE-bench_Verified",
         docker_env_config: str = "",
         benchmark_harness_path: str = "",
-        run_id: str = "trae-agent",
+        run_id: str = "kora-engineering-agent",
         max_workers: int = 4,
         instance_ids: list[str] | None = None,
     ):
@@ -44,7 +44,7 @@ class BenchmarkEvaluation:
         Args:
             benchmark: Benchmark name.
             working_dir: Path for workspace (used for temp files and artifacts).
-            trae_config_file_name: Path to Trae config file.
+            kora_eng_config_file_name: Path to KORA Engineering Agent config file.
             dataset: Dataset name.
             docker_env_config: Path to Docker environment config file.
             benchmark_harness_path: Path to benchmark harness (for evaluation).
@@ -81,8 +81,8 @@ class BenchmarkEvaluation:
 
         self.working_dir.mkdir(parents=True, exist_ok=True)
 
-        self.trae_config_file_name = trae_config_file_name
-        shutil.copyfile(self.trae_config_file_name, self.working_dir / "trae_config.yaml")
+        self.kora_eng_config_file_name = kora_eng_config_file_name
+        shutil.copyfile(self.kora_eng_config_file_name, self.working_dir / "kora_eng_config.yaml")
 
         self.results_dir = Path("results")
         self.task_id = f"{self.benchmark}_{self.dataset_name}_{self.run_id}".replace("/", "_")
@@ -137,15 +137,15 @@ class BenchmarkEvaluation:
             image_name = self._image_name(instance_id)
             self.docker_client.images.pull(image_name)
 
-    def prepare_trae_agent(self):
+    def prepare_kora_engineering_agent(self):
         """
-        Build Trae Agent and UV inside a base Ubuntu container.
+        Build KORA Engineering Agent and UV inside a base Ubuntu container.
         Save built artifacts to workspace for later use in experiment containers.
         """
-        tars = ["trae-agent.tar", "uv.tar", "uv_shared.tar"]
+        tars = ["kora-engineering-agent.tar", "uv.tar", "uv_shared.tar"]
         all_exist = all((self.working_dir / tar).exists() for tar in tars)
         if all_exist:
-            print("Found built trae-agent and uv artifacts. Skipping building.")
+            print("Found built kora-engineering-agent and uv artifacts. Skipping building.")
             return
 
         try:
@@ -154,7 +154,7 @@ class BenchmarkEvaluation:
             image = self.docker_client.images.pull("ubuntu:22.04")
 
         repo_root_path = Path(__file__).parent.parent
-        assert (repo_root_path / "trae_agent" / "__init__.py").is_file()
+        assert (repo_root_path / "kora_engineering_agent" / "__init__.py").is_file()
 
         container = self.docker_client.containers.run(
             image=image,
@@ -163,8 +163,8 @@ class BenchmarkEvaluation:
             tty=True,
             stdin_open=True,
             volumes={
-                self.working_dir.absolute().as_posix(): {"bind": "/trae-workspace", "mode": "rw"},
-                repo_root_path.absolute().as_posix(): {"bind": "/trae-src", "mode": "ro"},
+                self.working_dir.absolute().as_posix(): {"bind": "/kora-eng-workspace", "mode": "rw"},
+                repo_root_path.absolute().as_posix(): {"bind": "/kora-src", "mode": "ro"},
             },
             environment=self.docker_env_config.get("preparation_env", None),
         )
@@ -173,13 +173,13 @@ class BenchmarkEvaluation:
             "apt-get update",
             "apt-get install -y curl",
             "curl -LsSf https://astral.sh/uv/install.sh | sh",
-            "rm -rf /trae-workspace/trae-agent && mkdir /trae-workspace/trae-agent",
-            "cp -r -t /trae-workspace/trae-agent/ /trae-src/trae_agent /trae-src/.python-version /trae-src/pyproject.toml /trae-src/uv.lock /trae-src/README.md",
-            "cd /trae-workspace/trae-agent && source $HOME/.local/bin/env && uv sync",
+            "rm -rf /kora-eng-workspace/kora-eng-app && mkdir -p /kora-eng-workspace/kora-eng-app",
+            "cp -r -t /kora-eng-workspace/kora-eng-app/ /kora-src/kora_engineering_agent /kora-src/.python-version /kora-src/pyproject.toml /kora-src/uv.lock /kora-src/README.md",
+            "cd /kora-eng-workspace/kora-eng-app && source $HOME/.local/bin/env && uv sync",
         ]
 
         for command in tqdm(
-            build_commands, desc="Building trae-agent inside base Docker container"
+            build_commands, desc="Building kora-engineering-agent inside base Docker container"
         ):
             try:
                 new_command = f'/bin/bash -c "{command}"'
@@ -195,7 +195,7 @@ class BenchmarkEvaluation:
                 exit(-1)
 
         for tar_name, src_path in [
-            ("trae-agent.tar", "/trae-workspace/trae-agent"),
+            ("kora-engineering-agent.tar", "/kora-eng-workspace/kora-eng-app"),
             ("uv.tar", "/root/.local/bin/uv"),
             ("uv_shared.tar", "/root/.local/share/uv"),
         ]:
@@ -236,20 +236,20 @@ class BenchmarkEvaluation:
             volumes={
                 instance_result_dir.absolute().as_posix(): {"bind": "/instance-data", "mode": "rw"},
             },
-            working_dir="/trae-workspace",
+            working_dir="/kora-eng-workspace",
             environment=self.docker_env_config.get("experiment_env", None),
             stream=True,
         )
 
-        for fname in ["trae-agent.tar", "uv.tar", "uv_shared.tar", "trae_config.yaml"]:
+        for fname in ["kora-engineering-agent.tar", "uv.tar", "uv_shared.tar", "kora_eng_config.yaml"]:
             tar_stream = io.BytesIO()
             with tarfile.open(fileobj=tar_stream, mode="w") as tar:
                 tar.add(self.working_dir / fname, arcname=fname)
             tar_stream.seek(0)
-            container.put_archive("/trae-workspace", tar_stream.getvalue())
+            container.put_archive("/kora-eng-workspace", tar_stream.getvalue())
 
         setup_commands = [
-            "tar xf trae-agent.tar",
+            "tar xf kora-engineering-agent.tar",
             "tar xf uv.tar",
             "mkdir -p /root/.local/bin",
             "mv uv /root/.local/bin/",
@@ -289,10 +289,10 @@ class BenchmarkEvaluation:
 
         container = self.prepare_experiment_container(instance)
         command = (
-            f"source trae-agent/.venv/bin/activate && "
-            f"trae-cli run --file {container_problem_statement_path} "
+            f"source kora-eng-app/.venv/bin/activate && "
+            f"kora-eng-cli run --file {container_problem_statement_path} "
             f'--working-dir="{working_dir}" '
-            f"--config-file trae_config.yaml --must-patch "
+            f"--config-file kora_eng_config.yaml --must-patch "
             f"--patch-path {container_patch_file_path} --trajectory-file {container_traj_path}"
         )
         new_command = f"/bin/bash -c '{command}'"
@@ -368,7 +368,7 @@ class BenchmarkEvaluation:
             preds.append(
                 {
                     "instance_id": instance_id,
-                    "model_name_or_path": "trae-agent",
+                    "model_name_or_path": "kora-engineering-agent",
                     "model_patch": patch,
                 }
             )
@@ -389,10 +389,10 @@ def main():
         "--dataset", type=str, default="SWE-bench_Verified", help="Dataset name."
     )
     argument_parser.add_argument(
-        "--working-dir", type=str, default="./trae-workspace", help="Workspace directory."
+        "--working-dir", type=str, default="./kora-eng-workspace", help="Workspace directory."
     )
     argument_parser.add_argument(
-        "--config-file", type=str, default="trae_config.yaml", help="Trae agent config file path."
+        "--config-file", type=str, default="kora_eng_config.yaml", help="KORA Engineering Agent config file path."
     )
     argument_parser.add_argument(
         "--docker-env-config", type=str, default="", required=False, help="Docker env config file."
@@ -414,7 +414,7 @@ def main():
         "--run-id",
         type=str,
         required=False,
-        default="trae-agent",
+        default="kora-engineering-agent",
         help="Run ID for benchmark evaluation.",
     )
     argument_parser.add_argument(
@@ -441,7 +441,7 @@ def main():
         args.instance_ids,
     )
 
-    evaluation.prepare_trae_agent()
+    evaluation.prepare_kora_engineering_agent()
 
     # Patch generation (expr/e2e mode)
     if args.mode in ("e2e", "expr"):

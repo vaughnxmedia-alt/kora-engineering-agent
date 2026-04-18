@@ -13,9 +13,9 @@ setting: to avoid
 import os
 import unittest
 
-from trae_agent.utils.config import ModelConfig, ModelProvider
-from trae_agent.utils.llm_clients.llm_basics import LLMMessage
-from trae_agent.utils.llm_clients.openrouter_client import OpenRouterClient
+from kora_engineering_agent.utils.config import ModelConfig, ModelProvider
+from kora_engineering_agent.utils.llm_clients.llm_basics import LLMMessage
+from kora_engineering_agent.utils.llm_clients.openrouter_client import OpenRouterClient
 
 TEST_MODEL = "mistralai/mistral-small-3.2-24b-instruct:free"
 

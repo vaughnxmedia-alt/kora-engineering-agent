@@ -1,8 +1,8 @@
 import unittest
 from unittest.mock import AsyncMock, MagicMock
 
-from trae_agent.tools.base import ToolCallArguments, ToolExecResult
-from trae_agent.tools.mcp_tool import MCPTool
+from kora_engineering_agent.tools.base import ToolCallArguments, ToolExecResult
+from kora_engineering_agent.tools.mcp_tool import MCPTool
 
 
 class TestMCPTool(unittest.IsolatedAsyncioTestCase):

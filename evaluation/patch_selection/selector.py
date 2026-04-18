@@ -4,9 +4,9 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-from trae_selector.selector_evaluation import SelectorEvaluation
+from kora_selector.selector_evaluation import SelectorEvaluation
 
-from trae_agent.utils.config import Config
+from kora_engineering_agent.utils.config import Config
 
 _ = load_dotenv()  # take environment variables
 
@@ -69,7 +69,7 @@ def main():
                     candidate["regressions"].append([])
             candidate_dic[candidate["instance_id"]] = candidate
 
-    tools_path = Path(__file__).parent / "trae_selector/tools"
+    tools_path = Path(__file__).parent / "kora_selector/tools"
 
     try:
         log_path = Path(args.log_path)

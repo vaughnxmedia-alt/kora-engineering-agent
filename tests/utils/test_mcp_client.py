@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import AsyncMock, MagicMock, patch
 
-from trae_agent.utils.mcp_client import MCPClient, MCPServerConfig, MCPServerStatus
+from kora_engineering_agent.utils.mcp_client import MCPClient, MCPServerConfig, MCPServerStatus
 
 
 class TestMCPClient(unittest.IsolatedAsyncioTestCase):
@@ -17,7 +17,7 @@ class TestMCPClient(unittest.IsolatedAsyncioTestCase):
         status = self.client.get_mcp_server_status("test_server")
         self.assertEqual(status, MCPServerStatus.CONNECTED)
 
-    @patch("trae_agent.utils.mcp_client.ClientSession")
+    @patch("kora_engineering_agent.utils.mcp_client.ClientSession")
     async def test_connect_to_server(self, mock_client_session):
         mock_transport = (MagicMock(), MagicMock())
 
@@ -32,8 +32,8 @@ class TestMCPClient(unittest.IsolatedAsyncioTestCase):
         )
         # mock_instance.initialize.assert_awaited()
 
-    @patch("trae_agent.utils.mcp_client.stdio_client")
-    @patch("trae_agent.utils.mcp_client.ClientSession")
+    @patch("kora_engineering_agent.utils.mcp_client.stdio_client")
+    @patch("kora_engineering_agent.utils.mcp_client.ClientSession")
     async def test_connect_and_discover_stdio(self, mock_client_session, mock_stdio_client):
         # Setup mock MCP config
         config = MCPServerConfig(command="echo", args=[], env={}, cwd=".")

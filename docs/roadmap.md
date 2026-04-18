@@ -1,18 +1,18 @@
-# Trae Agent Roadmap
+# KORA Engineering Agent Roadmap
 
-This roadmap outlines the planned features and enhancements for Trae Agent. Our goal is to build a comprehensive, research-friendly AI agent platform that serves both developers and researchers in the rapidly evolving field of AI agents.
+This roadmap outlines planned features and enhancements for **KORA Engineering Agent** (derived from the upstream ByteDance agent project). The goal is a research-friendly AI agent platform for developers and researchers.
 
 ## SDK Development
 
 ### Overview
-Develop a comprehensive Software Development Kit (SDK) to enable programmatic access to Trae Agent capabilities, making it easier for developers to integrate agent functionality into their applications and workflows.
+Develop a comprehensive Software Development Kit (SDK) to enable programmatic access to KORA Engineering Agent capabilities, making it easier for developers to integrate agent functionality into their applications and workflows.
 
 ### Key Features
 - **Headless Interface**: Programmatic API for agent interaction without CLI dependency
 - **Streamed Trajectory Recording**: Real-time access to detailed LLM interactions and tool execution data
 
 ### Benefits
-- **Developer Integration**: Enables seamless integration of Trae Agent into existing applications, CI/CD pipelines, and development workflows
+- **Developer Integration**: Enables seamless integration of KORA Engineering Agent into existing applications, CI/CD pipelines, and development workflows
 - **Real-time Monitoring**: Streamed trajectory recording allows for live monitoring of agent behavior, enabling immediate feedback and intervention when needed
 - **Automation**: Facilitates automated testing, batch processing, and unattended agent operations
 - **Research Applications**: Provides researchers with programmatic access to agent internals for studying agent behavior and conducting experiments
@@ -89,7 +89,7 @@ We encourage community participation in shaping this roadmap. Please:
 - **Submit feature requests**: Share your ideas and use cases through GitHub issues
 - **Contribute to discussions**: Participate in roadmap discussions and RFC processes
 - **Contribute code**: Help implement features that align with your needs and expertise
-- **Share research**: Contribute findings and insights from your research with Trae Agent
+- **Share research**: Contribute findings and insights from your research with KORA Engineering Agent
 
 ---
 

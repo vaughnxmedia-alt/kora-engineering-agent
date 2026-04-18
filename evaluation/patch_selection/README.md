@@ -15,7 +15,7 @@ Each result entry contains a `regression` field that indicates test outcomes:
 
 ### Preparation
 
-**Important:** You need to download a Python 3.12 package from [Google Drive](https://drive.google.com/file/d/1dF7kbcmdLRJu7TEh8G7Oe8_6NY3aieKa/view?usp=sharing) and unzip it into `evaluation/patch_selection/trae_selector/tools/py312`. This is used to execute agent tools in Docker containers.
+**Important:** You need to download a Python 3.12 package from [Google Drive](https://drive.google.com/file/d/1dF7kbcmdLRJu7TEh8G7Oe8_6NY3aieKa/view?usp=sharing) and unzip it into `evaluation/patch_selection/kora_selector/tools/py312`. This is used to execute agent tools in Docker containers.
 
 ### Input Format
 
@@ -62,7 +62,7 @@ python3 evaluation/patch_selection/selector.py \
     --group_size GROUP_SIZE \
     --max_retry 20 \
     --max_turn 200 \
-    --config_file trae_config.yaml \
+    --config_file kora_eng_config.yaml \
     --model_name MODEL_NAME_IN_CONFIG_FILE \
     --majority_voting
 ```

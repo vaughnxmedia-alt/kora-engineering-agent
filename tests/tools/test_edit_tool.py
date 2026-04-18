@@ -5,8 +5,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
-from trae_agent.tools.base import ToolCallArguments
-from trae_agent.tools.edit_tool import TextEditorTool
+from kora_engineering_agent.tools.base import ToolCallArguments
+from kora_engineering_agent.tools.edit_tool import TextEditorTool
 
 
 class TestTextEditorTool(unittest.IsolatedAsyncioTestCase):
@@ -102,7 +102,7 @@ class TestTextEditorTool(unittest.IsolatedAsyncioTestCase):
 
     async def test_view_directory(self):
         self.mock_file_system(exists=True, is_dir=True)
-        with patch("trae_agent.tools.edit_tool.run", new_callable=AsyncMock) as mock_run:
+        with patch("kora_engineering_agent.tools.edit_tool.run", new_callable=AsyncMock) as mock_run:
             mock_run.return_value = (0, "file1\nfile2", "")
             result = await self.tool.execute(
                 ToolCallArguments({"command": "view", "path": str(self.test_dir)})

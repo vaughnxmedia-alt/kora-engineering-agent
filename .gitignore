@@ -1,3 +1,6 @@
+# macOS AppleDouble / resource fork noise on some volumes
+._*
+
 # Python-generated files
 __pycache__/
 *.py[oc]
@@ -173,9 +176,9 @@ cython_debug/
 #  files for the tool.
 #.idea/
 
-trae-config-local.json
-trae_config.json
-trae_config.yaml
+kora-eng-config-local.json
+kora_eng_config.json
+kora_eng_config.yaml
 
 # Trajectories
 /trajectories/

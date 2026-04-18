@@ -1,11 +1,11 @@
 name: Feature Proposal
-description: Propose a new feature or enhancement for the trae-agent project
+description: Propose a new feature or enhancement for KORA Engineering Agent
 labels: ['type/feature', 'status/need-triage']
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for contributing your ideas! Please check existing issues at https://github.com/bytedance/trae-agent/issues to avoid duplicates before submitting your proposal.
+        Thank you for contributing your ideas! Check **this repo’s Issues** for duplicates. For proposals that belong to the upstream codebase, see [ByteDance trae-agent issues](https://github.com/bytedance/trae-agent/issues).
 
   - type: textarea
     id: feature

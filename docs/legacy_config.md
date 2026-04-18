@@ -9,21 +9,21 @@
 1. **Copy the example configuration file:**
 
    ```bash
-   cp trae_config.json.example trae_config.json
+   cp kora_eng_config.json.example kora_eng_config.json
    ```
 
-2. **Edit `trae_config.json` and replace the placeholder values with your actual credentials:**
+2. **Edit `kora_eng_config.json` and replace the placeholder values with your actual credentials:**
    - Replace `"your_openai_api_key"` with your actual OpenAI API key
    - Replace `"your_anthropic_api_key"` with your actual Anthropic API key
    - Replace `"your_google_api_key"` with your actual Google API key
    - Replace `"your_azure_base_url"` with your actual Azure base URL
    - Replace other placeholder URLs and API keys as needed
 
-**Note:** The `trae_config.json` file is ignored by git to prevent accidentally committing your API keys.
+**Note:** The `kora_eng_config.json` file is ignored by git to prevent accidentally committing your API keys.
 
 ## JSON Configuration Structure
 
-Trae Agent uses a JSON configuration file for settings. Please refer to the `trae_config.json.example` file in the root directory for the detailed configuration structure.
+KORA Engineering Agent uses a JSON configuration file for settings. Please refer to the `kora_eng_config.json.example` file in the root directory for the detailed configuration structure.
 
 **Configuration Priority:**
 
@@ -71,14 +71,14 @@ To migrate from JSON to YAML configuration:
 
 1. **Create a new YAML configuration file:**
    ```bash
-   cp trae_config.yaml.example trae_config.yaml
+   cp kora_eng_config.yaml.example kora_eng_config.yaml
    ```
 
-2. **Transfer your settings** from `trae_config.json` to `trae_config.yaml` following the new structure
+2. **Transfer your settings** from `kora_eng_config.json` to `kora_eng_config.yaml` following the new structure
 
 3. **Remove the old JSON file** (optional but recommended):
    ```bash
-   rm trae_config.json
+   rm kora_eng_config.json
    ```
 
 For detailed YAML configuration instructions, please refer to the main [README.md](../README.md#configuration).

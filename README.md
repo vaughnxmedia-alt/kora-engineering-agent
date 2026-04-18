@@ -1,18 +1,13 @@
-# Trae Agent
+# KORA Engineering Agent
 
 [![arXiv:2507.23370](https://img.shields.io/badge/TechReport-arXiv%3A2507.23370-b31a1b)](https://arxiv.org/abs/2507.23370)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Pre-commit](https://github.com/bytedance/trae-agent/actions/workflows/pre-commit.yml/badge.svg)](https://github.com/bytedance/trae-agent/actions/workflows/pre-commit.yml)
-[![Unit Tests](https://github.com/bytedance/trae-agent/actions/workflows/unit-test.yml/badge.svg)](https://github.com/bytedance/trae-agent/actions/workflows/unit-test.yml)
-[![Discord](https://img.shields.io/discord/1320998163615846420?label=Join%20Discord&color=7289DA)](https://discord.gg/VwaQ4ZBHvC)
 
-**Trae Agent** is an LLM-based agent for general purpose software engineering tasks. It provides a powerful CLI interface that can understand natural language instructions and execute complex software engineering workflows using various tools and LLM providers.
+**KORA Engineering Agent** is the JahknowsPR / KORA–branded CLI for LLM-driven software engineering: natural-language tasks, file editing, bash, and multi-provider models. It is maintained as a **vendor copy** of [ByteDance trae-agent](https://github.com/bytedance/trae-agent) with KORA naming and defaults (see [UPSTREAM.md](UPSTREAM.md)).
 
-For technical details please refer to [our technical report](https://arxiv.org/abs/2507.23370).
+For the original technical report see [arXiv:2507.23370](https://arxiv.org/abs/2507.23370).
 
-**Project Status:** The project is still being actively developed. Please refer to [docs/roadmap.md](docs/roadmap.md) and [CONTRIBUTING](CONTRIBUTING.md) if you are willing to help us improve Trae Agent.
-
-**Difference with Other CLI Agents:** Trae Agent offers a transparent, modular architecture that researchers and developers can easily modify, extend, and analyze, making it an ideal platform for **studying AI agent architectures, conducting ablation studies, and developing novel agent capabilities**. This **_research-friendly design_** enables the academic and open-source communities to contribute to and build upon the foundational agent framework, fostering innovation in the rapidly evolving field of AI agents.
+**Upstream:** This tree tracks the open-source agent; pull upstream changes periodically or diff against `bytedance/trae-agent` when upgrading.
 
 ## ✨ Features
 
@@ -32,9 +27,9 @@ For technical details please refer to [our technical report](https://arxiv.org/a
 
 ### Setup
 
+From the KORA monorepo this package lives at `KORA/services/kora-engineering-agent`. From that directory:
+
 ```bash
-git clone https://github.com/bytedance/trae-agent.git
-cd trae-agent
 uv sync --all-extras
 source .venv/bin/activate
 ```
@@ -45,18 +40,18 @@ source .venv/bin/activate
 
 1. Copy the example configuration file:
    ```bash
-   cp trae_config.yaml.example trae_config.yaml
+   cp kora_eng_config.yaml.example kora_eng_config.yaml
    ```
 
-2. Edit `trae_config.yaml` with your API credentials and preferences:
+2. Edit `kora_eng_config.yaml` with your API credentials and preferences:
 
 ```yaml
 agents:
-  trae_agent:
+  kora_engineering_agent:
     enable_lakeview: true
-    model: trae_agent_model  # the model configuration name for Trae Agent
+    model: kora_engineering_agent_model  # the model configuration name for this agent
     max_steps: 200  # max number of agent steps
-    tools:  # tools used with Trae Agent
+    tools:  # tools used with KORA Engineering Agent
       - bash
       - str_replace_based_edit_tool
       - sequentialthinking
@@ -71,14 +66,14 @@ model_providers:  # model providers configuration
     provider: openai
 
 models:
-  trae_agent_model:
+  kora_engineering_agent_model:
     model_provider: anthropic
     model: claude-sonnet-4-20250514
     max_tokens: 4096
     temperature: 0.5
 ```
 
-**Note:** The `trae_config.yaml` file is ignored by git to protect your API keys.
+**Note:** The `kora_eng_config.yaml` file is ignored by git to protect your API keys.
 
 ### Using Base URL
 In some cases, we need to use a custom URL for the api. Just add the `base_url` field after `provider`, take the following config as an example:
@@ -130,52 +125,52 @@ mcp_servers:
 
 ```bash
 # Simple task execution
-trae-cli run "Create a hello world Python script"
+kora-eng-cli run "Create a hello world Python script"
 
 # Check configuration
-trae-cli show-config
+kora-eng-cli show-config
 
 # Interactive mode
-trae-cli interactive
+kora-eng-cli interactive
 ```
 
 ### Provider-Specific Examples
 
 ```bash
 # OpenAI
-trae-cli run "Fix the bug in main.py" --provider openai --model gpt-4o
+kora-eng-cli run "Fix the bug in main.py" --provider openai --model gpt-4o
 
 # Anthropic
-trae-cli run "Add unit tests" --provider anthropic --model claude-sonnet-4-20250514
+kora-eng-cli run "Add unit tests" --provider anthropic --model claude-sonnet-4-20250514
 
 # Google Gemini
-trae-cli run "Optimize this algorithm" --provider google --model gemini-2.5-flash
+kora-eng-cli run "Optimize this algorithm" --provider google --model gemini-2.5-flash
 
 # OpenRouter (access to multiple providers)
-trae-cli run "Review this code" --provider openrouter --model "anthropic/claude-3-5-sonnet"
-trae-cli run "Generate documentation" --provider openrouter --model "openai/gpt-4o"
+kora-eng-cli run "Review this code" --provider openrouter --model "anthropic/claude-3-5-sonnet"
+kora-eng-cli run "Generate documentation" --provider openrouter --model "openai/gpt-4o"
 
 # Doubao
-trae-cli run "Refactor the database module" --provider doubao --model doubao-seed-1.6
+kora-eng-cli run "Refactor the database module" --provider doubao --model doubao-seed-1.6
 
 # Ollama (local models)
-trae-cli run "Comment this code" --provider ollama --model qwen3
+kora-eng-cli run "Comment this code" --provider ollama --model qwen3
 ```
 
 ### Advanced Options
 
 ```bash
 # Custom working directory
-trae-cli run "Add tests for utils module" --working-dir /path/to/project
+kora-eng-cli run "Add tests for utils module" --working-dir /path/to/project
 
 # Save execution trajectory
-trae-cli run "Debug authentication" --trajectory-file debug_session.json
+kora-eng-cli run "Debug authentication" --trajectory-file debug_session.json
 
 # Force patch generation
-trae-cli run "Update API endpoints" --must-patch
+kora-eng-cli run "Update API endpoints" --must-patch
 
 # Interactive mode with custom settings
-trae-cli interactive --provider openai --model gpt-4o --max-steps 30
+kora-eng-cli interactive --provider openai --model gpt-4o --max-steps 30
 ```
 
 ## Docker Mode Commands
@@ -185,22 +180,22 @@ trae-cli interactive --provider openai --model gpt-4o --max-steps 30
 ### Usage
 ```bash
 # Specify a Docker image to run the task in a new container
-trae-cli run "Add tests for utils module" --docker-image python:3.11
+kora-eng-cli run "Add tests for utils module" --docker-image python:3.11
 
 # Specify a Docker image to run the task in a new container and mount the directory
-trae-cli run "write a script to print helloworld" --docker-image python:3.12 --working-dir test_workdir/
+kora-eng-cli run "write a script to print helloworld" --docker-image python:3.12 --working-dir test_workdir/
 
 # Attach to an existing Docker container by ID (`--working-dir` is invalid with `--docker-container-id`)
-trae-cli run "Update API endpoints" --docker-container-id 91998a56056c
+kora-eng-cli run "Update API endpoints" --docker-container-id 91998a56056c
 
 # Specify an absolute path to a Dockerfile to build an environment
-trae-cli run "Debug authentication" --dockerfile-path test_workspace/Dockerfile
+kora-eng-cli run "Debug authentication" --dockerfile-path test_workspace/Dockerfile
 
 # Specify a path to a local Docker image file (tar archive) to load
-trae-cli run "Fix the bug in main.py" --docker-image-file test_workspace/trae_agent_custom.tar
+kora-eng-cli run "Fix the bug in main.py" --docker-image-file test_workspace/kora_eng_agent_custom.tar
 
 # Remove the Docker container after finishing the task (keep default)
-trae-cli run "Add tests for utils module" --docker-image python:3.11 --docker-keep false
+kora-eng-cli run "Add tests for utils module" --docker-image python:3.11 --docker-keep false
 ```
 
 ### Interactive Mode Commands
@@ -216,19 +211,19 @@ In interactive mode, you can use:
 
 ### Available Tools
 
-Trae Agent provides a comprehensive toolkit for software engineering tasks including file editing, bash execution, structured thinking, and task completion. For detailed information about all available tools and their capabilities, see [docs/tools.md](docs/tools.md).
+KORA Engineering Agent provides a comprehensive toolkit for software engineering tasks including file editing, bash execution, structured thinking, and task completion. For detailed information about all available tools and their capabilities, see [docs/tools.md](docs/tools.md).
 
 ### Trajectory Recording
 
-Trae Agent automatically records detailed execution trajectories for debugging and analysis:
+KORA Engineering Agent automatically records detailed execution trajectories for debugging and analysis:
 
 ```bash
 # Auto-generated trajectory file
-trae-cli run "Debug the authentication module"
+kora-eng-cli run "Debug the authentication module"
 # Saves to: trajectories/trajectory_YYYYMMDD_HHMMSS.json
 
 # Custom trajectory file
-trae-cli run "Optimize database queries" --trajectory-file optimization_debug.json
+kora-eng-cli run "Optimize database queries" --trajectory-file optimization_debug.json
 ```
 
 Trajectory files contain LLM interactions, agent steps, tool usage, and execution metadata. For more details, see [docs/TRAJECTORY_RECORDING.md](docs/TRAJECTORY_RECORDING.md).
@@ -243,19 +238,19 @@ For contribution guidelines, please refer to [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Import Errors:**
 ```bash
-PYTHONPATH=. trae-cli run "your task"
+PYTHONPATH=. kora-eng-cli run "your task"
 ```
 
 **API Key Issues:**
 ```bash
 # Verify API keys
 echo $OPENAI_API_KEY
-trae-cli show-config
+kora-eng-cli show-config
 ```
 
 **Command Not Found:**
 ```bash
-uv run trae-cli run "your task"
+uv run kora-eng-cli run "your task"
 ```
 
 **Permission Errors:**

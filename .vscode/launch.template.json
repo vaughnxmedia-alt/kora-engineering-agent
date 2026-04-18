@@ -8,7 +8,7 @@
             "name": "Python Debugger: Module",
             "type": "debugpy",
             "request": "launch",
-            "module": "trae_agent.cli",
+            "module": "kora_engineering_agent.cli",
             "args": [
                 // you can add any command line arguments here
                 "--help"

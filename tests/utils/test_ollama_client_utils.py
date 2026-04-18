@@ -12,9 +12,9 @@ WARNING: This Ollama test should not be used in the GitHub Actions workflow, as 
 import os
 import unittest
 
-from trae_agent.utils.config import ModelConfig, ModelProvider
-from trae_agent.utils.llm_clients.llm_basics import LLMMessage
-from trae_agent.utils.llm_clients.ollama_client import OllamaClient
+from kora_engineering_agent.utils.config import ModelConfig, ModelProvider
+from kora_engineering_agent.utils.llm_clients.llm_basics import LLMMessage
+from kora_engineering_agent.utils.llm_clients.ollama_client import OllamaClient
 
 TEST_MODEL = "qwen3:4b"
 

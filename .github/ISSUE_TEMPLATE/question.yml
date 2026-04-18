@@ -1,11 +1,11 @@
 name: Question
-description: Ask a question about Trae Agent
+description: Ask a question about KORA Engineering Agent
 labels: ['type/question', 'status/need-triage']
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to fill out this question form! Before asking a question, please make sure you have searched https://github.com/bytedance/trae-agent/issues to see if there are any existing issues that cover the same question.
+        Thanks for taking the time to fill out this question form! Search **this repository’s Issues** first. For upstream-only topics, see [ByteDance trae-agent issues](https://github.com/bytedance/trae-agent/issues).
 
   - type: textarea
     id: description

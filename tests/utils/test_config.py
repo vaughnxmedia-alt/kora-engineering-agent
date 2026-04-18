@@ -4,10 +4,10 @@
 import unittest
 from unittest.mock import patch
 
-from trae_agent.utils.config import Config, ModelConfig, ModelProvider
-from trae_agent.utils.legacy_config import LegacyConfig
-from trae_agent.utils.llm_clients.anthropic_client import AnthropicClient
-from trae_agent.utils.llm_clients.openai_client import OpenAIClient
+from kora_engineering_agent.utils.config import Config, ModelConfig, ModelProvider
+from kora_engineering_agent.utils.legacy_config import LegacyConfig
+from kora_engineering_agent.utils.llm_clients.anthropic_client import AnthropicClient
+from kora_engineering_agent.utils.llm_clients.openai_client import OpenAIClient
 
 
 class TestConfigBaseURL(unittest.TestCase):
@@ -25,13 +25,13 @@ class TestConfigBaseURL(unittest.TestCase):
 
         config = Config.create_from_legacy_config(legacy_config=LegacyConfig(test_config))
 
-        if config.trae_agent:
-            trae_agent_config = config.trae_agent
+        if config.kora_engineering_agent:
+            kora_engineering_agent_config = config.kora_engineering_agent
         else:
-            self.fail("trae_agent config is None")
+            self.fail("kora_engineering_agent config is None")
 
         self.assertEqual(
-            trae_agent_config.model.model_provider.base_url,
+            kora_engineering_agent_config.model.model_provider.base_url,
             "https://custom-openai.example.com/v1",
         )
 
@@ -48,28 +48,28 @@ class TestConfigBaseURL(unittest.TestCase):
 
         config = Config.create_from_legacy_config(legacy_config=LegacyConfig(test_config))
 
-        if config.trae_agent:
-            trae_agent_config = config.trae_agent
+        if config.kora_engineering_agent:
+            kora_engineering_agent_config = config.kora_engineering_agent
         else:
-            self.fail("trae_agent config is None")
+            self.fail("kora_engineering_agent config is None")
 
-        self.assertIsNone(trae_agent_config.model.model_provider.base_url)
+        self.assertIsNone(kora_engineering_agent_config.model.model_provider.base_url)
 
     def test_default_anthropic_base_url(self):
         config = Config.create_from_legacy_config(legacy_config=LegacyConfig({}))
 
-        if config.trae_agent:
-            trae_agent_config = config.trae_agent
+        if config.kora_engineering_agent:
+            kora_engineering_agent_config = config.kora_engineering_agent
         else:
-            self.fail("trae_agent config is None")
+            self.fail("kora_engineering_agent config is None")
 
         # If there are no model providers, the default provider is anthropic
         # and the default base_url is https://api.anthropic.com
         self.assertEqual(
-            trae_agent_config.model.model_provider.base_url, "https://api.anthropic.com"
+            kora_engineering_agent_config.model.model_provider.base_url, "https://api.anthropic.com"
         )
 
-    @patch("trae_agent.utils.llm_clients.openai_client.openai.OpenAI")
+    @patch("kora_engineering_agent.utils.llm_clients.openai_client.openai.OpenAI")
     def test_openai_client_with_custom_base_url(self, mock_openai):
         model_config = ModelConfig(
             model="gpt-4o",
@@ -93,7 +93,7 @@ class TestConfigBaseURL(unittest.TestCase):
         )
         self.assertEqual(client.base_url, "https://custom-openai.example.com/v1")
 
-    @patch("trae_agent.utils.llm_clients.anthropic_client.anthropic.Anthropic")
+    @patch("kora_engineering_agent.utils.llm_clients.anthropic_client.anthropic.Anthropic")
     def test_anthropic_client_base_url_attribute_set(self, mock_anthropic):
         model_config = ModelConfig(
             model="claude-sonnet-4-20250514",
@@ -114,7 +114,7 @@ class TestConfigBaseURL(unittest.TestCase):
 
         self.assertEqual(client.base_url, "https://custom-anthropic.example.com")
 
-    @patch("trae_agent.utils.llm_clients.anthropic_client.anthropic.Anthropic")
+    @patch("kora_engineering_agent.utils.llm_clients.anthropic_client.anthropic.Anthropic")
     def test_anthropic_client_with_custom_base_url(self, mock_anthropic):
         model_config = ModelConfig(
             model="claude-sonnet-4-20250514",
@@ -219,17 +219,17 @@ class TestLakeviewConfig(unittest.TestCase):
     def test_mcp_servers_config(self):
         config_data = self.get_config_with_mcp_servers()
         config = Config.create_from_legacy_config(legacy_config=LegacyConfig(config_data))
-        self.assertIn("test_server", config.trae_agent.mcp_servers_config)
-        self.assertEqual(config.trae_agent.mcp_servers_config["test_server"].command, "echo")
-        self.assertEqual(config.trae_agent.mcp_servers_config["test_server"].args, [])
-        self.assertEqual(config.trae_agent.mcp_servers_config["test_server"].env, {})
-        self.assertEqual(config.trae_agent.mcp_servers_config["test_server"].cwd, ".")
+        self.assertIn("test_server", config.kora_engineering_agent.mcp_servers_config)
+        self.assertEqual(config.kora_engineering_agent.mcp_servers_config["test_server"].command, "echo")
+        self.assertEqual(config.kora_engineering_agent.mcp_servers_config["test_server"].args, [])
+        self.assertEqual(config.kora_engineering_agent.mcp_servers_config["test_server"].env, {})
+        self.assertEqual(config.kora_engineering_agent.mcp_servers_config["test_server"].cwd, ".")
 
     def test_mcp_servers_empty_config(self):
         config_data = self.get_base_config()
         config = Config.create_from_legacy_config(legacy_config=LegacyConfig(config_data))
 
-        self.assertEqual(config.trae_agent.mcp_servers_config, {})
+        self.assertEqual(config.kora_engineering_agent.mcp_servers_config, {})
 
 
 if __name__ == "__main__":

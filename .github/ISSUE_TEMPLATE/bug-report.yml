@@ -1,12 +1,12 @@
 name: Bug Report
-description: File a bug report to help us improve Trae Agent
+description: File a bug report to help us improve KORA Engineering Agent
 title: "[Bug]: "
 labels: ["type/bug", "status/need_triage"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to fill out this bug report! Before reporting a bug, please make sure you have searched https://github.com/bytedance/trae-agent/issues to see if there are any existing issues that cover the same problem.
+        Thanks for taking the time to fill out this bug report! Before reporting a bug, search **this repository’s Issues** for duplicates. For behavior that matches the upstream ByteDance project, you can also check [upstream issues](https://github.com/bytedance/trae-agent/issues).
 
   - type: textarea
     id: what-happened
